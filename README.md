@@ -106,7 +106,7 @@ src/
 - Paleta: rojo `#ED2939`, rojo profundo `#C9162B`, rosa `#FFE5E8`, rosa claro `#FFF3F4`, blanco, gris `#F6F6F6`, texto `#343434` (tokens en `src/index.css`).
 - Tipografía: **Montserrat** (Medium para textos, Black itálica para titulares). Caveat solo para notas “a mano”.
 - Texto blanco pequeño sobre rojo usa `#C9162B` para cumplir contraste AA; `#ED2939` se usa en superficies grandes y titulares.
-- **Logo:** el de la app es una reconstrucción en SVG. Para usar el oficial, guárdalo en `public/brand/krea-logo.svg` y agrega `VITE_BRAND_LOGO=/brand/krea-logo.svg` a `.env.local`.
+- **Logo:** el ícono oficial del gorro está en `src/assets/krea-icon.png` (también genera `public/favicon.png`). Para usar el logo completo oficial en el encabezado, guárdalo en `public/brand/krea-logo.png` y agrega `VITE_BRAND_LOGO=/brand/krea-logo.png` a `.env.local`.
 - **Fotos:** las de la página pública vienen de Unsplash (`PHOTOS` en `src/lib/constants.ts`). Reemplázalas por fotos propias; si alguna no carga, se muestra una ilustración en su lugar.
 
 ## Despliegue
