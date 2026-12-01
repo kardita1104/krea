@@ -9,7 +9,7 @@ import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { DoodleDefs } from './components/brand/Doodles'
 import { Spinner } from './components/ui/Spinner'
-import { isSupabaseConfigured } from './lib/supabase'
+import { supabase } from './lib/supabase'
 import Home from './pages/public/Home'
 
 const Templates = lazy(() => import('./pages/public/Templates'))
@@ -69,9 +69,9 @@ export default function App() {
       <AuthProvider>
         <DoodleDefs />
         <ScrollManager />
-        {!isSupabaseConfigured && (
+        {!supabase && (
           <p className="bg-tinta px-4 py-2 text-center text-xs font-bold text-white" role="note">
-            Modo vista previa: Supabase aún no está conectado. Registro, chat, cotizaciones y paneles se activan al configurarlo (ver README).
+            Supabase aún no está conectado. Registro, chat, cotizaciones y paneles se activan al configurarlo (ver README).
           </p>
         )}
         <Header />

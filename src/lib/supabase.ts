@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createDemoClient } from './demo'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
@@ -7,12 +8,17 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const isSupabaseConfigured = Boolean(url && anonKey && !url.includes('TU-PROYECTO'))
 
 /**
- * Cliente de Supabase. Si no hay credenciales, es `null` y la interfaz
- * muestra un aviso honesto en vez de simular datos.
+ * Sin credenciales, KREA corre en MODO DEMOSTRACIÓN: datos de ejemplo
+ * guardados en el navegador, para presentar el prototipo completo.
+ * Pon VITE_DEMO=off para desactivarlo y ver los avisos de configuración.
  */
+export const isDemo = !isSupabaseConfigured && import.meta.env.VITE_DEMO !== 'off'
+
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(url!, anonKey!, { auth: { persistSession: true, autoRefreshToken: true } })
-  : null
+  : isDemo
+    ? (createDemoClient() as unknown as SupabaseClient)
+    : null
 
 export function db(): SupabaseClient {
   if (!supabase) throw new Error('Supabase no está configurado. Revisa el archivo .env.local (ver README).')

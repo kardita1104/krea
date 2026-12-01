@@ -24,9 +24,20 @@ Plataforma que conecta restaurantes, cafeterías, heladerías, panaderías, comi
 | Notificaciones por correo / WhatsApp cuando llega un mensaje | ❌ No incluido (ver “Siguientes pasos”) |
 | Pagos en línea del anticipo | ❌ No incluido |
 
-Sin Supabase, la app lo dice claramente (barra superior + avisos en cada función). **No simula datos.**
+Sin Supabase, la app funciona en **modo demostración** con datos de ejemplo (ver abajo).
 
 ---
+
+## Modo demostración (para presentar el prototipo)
+
+Si no hay credenciales de Supabase, KREA arranca en **modo demostración**: todas las pantallas funcionan con
+**datos de ejemplo** guardados solo en tu navegador (localStorage). Nada se envía a ningún servidor.
+
+- En **Iniciar sesión** hay botones para entrar como **Cliente**, **Diseñadora** o **Administrador**.
+- Puedes enviar solicitudes, chatear, adjuntar imágenes, aceptar cotizaciones y cambiar estados.
+- **Reiniciar demo** (en el pie de página) vuelve a los datos de ejemplo.
+- Para desactivarlo y ver los avisos de configuración: `VITE_DEMO=off` en `.env.local`.
+- Cuando conectes Supabase, el modo demo se desactiva solo.
 
 ## Ejecutar en local
 

@@ -21,7 +21,7 @@ export function Hero() {
             <span className="relative inline-block -rotate-2 rounded-full bg-krea px-[0.18em] pb-[0.06em] text-white shadow-[0_8px_0_#9e0f20]">sabor.</span>
           </h1>
           <p className="display mt-4 text-[clamp(1.6rem,4.6vw,3.2rem)] text-krea">
-            Tu marca también <span className="outline-text">debería</span> tenerlo.
+            Tu marca también <span className="marker text-krea-deep">debería</span> tenerlo.
           </p>
           <Squiggle className="mt-3 w-48 text-krea" />
 

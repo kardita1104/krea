@@ -43,15 +43,21 @@
   }
   .hand { font-family: var(--font-hand); font-weight: 700; letter-spacing: 0; }
 
-  /* Texto con contorno tipo sticker (blanco con borde rojo) */
+  /* Texto tipo sticker (blanco con borde rojo). Se hace con sombras y no con
+     text-stroke: el trazo dejaba ver los cruces internos de la tipografía. */
   .sticker-text {
     color: #fff;
-    -webkit-text-stroke: 0.09em var(--color-krea);
-    paint-order: stroke fill;
+    text-shadow:
+      0.05em 0 0 var(--color-krea-deep), -0.05em 0 0 var(--color-krea-deep),
+      0 0.05em 0 var(--color-krea-deep), 0 -0.05em 0 var(--color-krea-deep),
+      0.035em 0.035em 0 var(--color-krea-deep), -0.035em 0.035em 0 var(--color-krea-deep),
+      0.035em -0.035em 0 var(--color-krea-deep), -0.035em -0.035em 0 var(--color-krea-deep),
+      0.06em 0.09em 0 #9e0f20;
   }
-  .outline-text {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--color-krea);
+  /* Palabra destacada con subrayado tipo marcador rosa */
+  .marker {
+    background: linear-gradient(transparent 58%, var(--color-rosa) 58%, var(--color-rosa) 92%, transparent 92%);
+    padding-inline: 0.08em;
   }
 
   /* Botones en píldora */

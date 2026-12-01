@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '../brand/Logo'
 import { Croissant, IceCream } from '../brand/Doodles'
+import { isDemo } from '../../lib/supabase'
+import { resetDemo } from '../../lib/demo'
 
 export function Footer() {
   return (
@@ -27,6 +29,7 @@ export function Footer() {
           <p className="text-sm text-white/90 sm:text-right">
             Solo trabajamos con restaurantes, cafeterías, heladerías, panaderías, comidas rápidas, bares y marcas de alimentos y bebidas.
             <br /><br />© {new Date().getFullYear()} KREA
+            {isDemo && (<><br /><span className="text-white/80">Prototipo con datos de ejemplo · </span><button onClick={resetDemo} className="font-bold underline">Reiniciar demo</button></>)}
           </p>
         </div>
       </div>
