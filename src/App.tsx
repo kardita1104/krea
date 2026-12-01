@@ -1,5 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation, Link } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes, useLocation, Link } from 'react-router-dom'
+
+// Para vistas previas embebidas (sin control de la URL) se compila con VITE_ROUTER=memory
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
 import { Header } from './components/layout/Header'
@@ -51,7 +54,7 @@ function PublicChrome({ children, footer = true }: { children: React.ReactNode; 
 function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <p className="display text-[8rem] leading-none text-krea">404</p>
+      <h1 className="display text-[8rem] leading-none text-krea">404</h1>
       <p className="mt-4 text-xl font-bold">Este plato no está en la carta.</p>
       <Link to="/" className="btn btn-primary mt-8">Volver al inicio</Link>
     </div>
@@ -62,7 +65,7 @@ const app = (el: React.ReactNode, roles?: ('client' | 'designer' | 'admin')[]) =
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <AuthProvider>
         <DoodleDefs />
         <ScrollManager />
@@ -105,6 +108,6 @@ export default function App() {
           </Routes>
         </Suspense>
       </AuthProvider>
-    </BrowserRouter>
+    </Router>
   )
 }
