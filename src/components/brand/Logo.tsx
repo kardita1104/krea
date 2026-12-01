@@ -18,7 +18,7 @@ export function ChefHat({ className = '' }: { className?: string; tone?: 'red' |
 export function Logo({ tone = 'red', className = '', to = '/' }: { tone?: 'red' | 'white'; className?: string; to?: string }) {
   const text = tone === 'red' ? 'text-krea' : 'text-white'
   return (
-    <Link to={to} aria-label="KREA, ir al inicio" className={`group inline-flex items-center gap-1.5 ${className}`}>
+    <Link to={to} aria-label="KREA, ir al inicio" className={`group inline-flex items-center gap-3 ${className}`}>
       {OFFICIAL ? (
         <img src={OFFICIAL} alt="KREA" className="h-10 w-auto" />
       ) : (
@@ -36,8 +36,8 @@ export function Logo({ tone = 'red', className = '', to = '/' }: { tone?: 'red' 
 /** Logo grande tipo sticker (blanco con contorno rojo), inclinado como en el manual */
 export function LogoSticker({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative inline-block select-none ${className}`} aria-hidden="true">
-      <ChefHat tone="white" className="absolute -top-[48%] right-[-8%] z-10 w-[40%] drop-shadow-[0_5px_0_rgba(158,15,32,.45)]" />
+    <div className={`flex select-none flex-col items-center gap-6 ${className}`} aria-hidden="true">
+      <ChefHat tone="white" className="w-[clamp(7rem,14vw,10rem)] drop-shadow-[0_5px_0_rgba(158,15,32,.45)]" />
       <span
         className="display sticker-text block text-[clamp(4rem,14vw,9rem)]"
         style={{ transform: 'skewX(-10deg) rotate(-8deg)', filter: 'drop-shadow(0 6px 0 rgba(158,15,32,.45))' }}
